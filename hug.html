@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Warm Hug 🤗</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+font-family:"Segoe UI", cursive;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+.card{
+max-width:650px;
+padding:40px;
+background:rgba(255,255,255,0.15);
+border-radius:20px;
+backdrop-filter:blur(8px);
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+animation:fade 2s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(0.85);}
+to{opacity:1;transform:scale(1);}
+}
+
+h1{
+font-size:38px;
+margin-bottom:20px;
+text-shadow:0 0 12px white;
+}
+
+p{
+font-size:22px;
+line-height:1.6;
+}
+
+button{
+margin-top:25px;
+padding:16px 28px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#ff2e63;
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.heart{
+position:absolute;
+font-size:16px;
+animation:float 7s linear infinite;
+opacity:0.8;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>A Hug Just For You 🤍</h1>
+
+<p>
+Come here…<br><br>
+Let me wrap you in the warmest hug,<br>
+where your worries melt away<br>
+and your heart feels safe.<br><br>
+In this hug, it’s just us —<br>
+peace, love, and forever. 💞
+</p>
+
+<button onclick="goLast()">
+YES I LOVE YOU NISHANT MY CHIKUUUU 💖
+</button>
+
+</div>
+
+<script>
+function goLast(){
+window.location.href="last.html";
+}
+
+function heart(){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💗";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(12+Math.random()*12)+"px";
+h.style.animationDuration=(5+Math.random()*4)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+}
+setInterval(heart,500);
+</script>
+
+</body>
+</html>

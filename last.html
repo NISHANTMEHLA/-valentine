@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forever Us 💞</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+font-family:"Segoe UI", cursive;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+.card{
+max-width:700px;
+padding:50px;
+background:rgba(255,255,255,0.15);
+border-radius:20px;
+backdrop-filter:blur(8px);
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+animation:fade 2.5s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(0.8);}
+to{opacity:1;transform:scale(1);}
+}
+
+h1{
+font-size:44px;
+margin-bottom:20px;
+text-shadow:0 0 15px white;
+}
+
+p{
+font-size:24px;
+line-height:1.6;
+}
+
+/* blinking button */
+.missBtn{
+margin-top:25px;
+padding:16px 30px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:#ff2e63;
+color:white;
+cursor:pointer;
+animation:blink 0.6s infinite;
+}
+
+@keyframes blink{
+0%{opacity:1;}
+50%{opacity:0.3;}
+100%{opacity:1;}
+}
+
+.missBtn:hover{
+transform:scale(1.08);
+}
+
+/* floating hearts */
+.heart{
+position:absolute;
+font-size:18px;
+animation:float 8s linear infinite;
+opacity:0.8;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Forever Begins Here 💖</h1>
+
+<p>
+Himanshi…<br><br>
+No matter where life takes us,<br>
+my heart chooses you — every time.<br><br>
+This is our forever. 💞
+</p>
+
+<button class="missBtn" onclick="goMiss()">MISS YOU 💗</button>
+
+</div>
+
+<script>
+function goMiss(){
+window.location.href="miss.html";
+}
+
+function heart(){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💗";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(14+Math.random()*14)+"px";
+h.style.animationDuration=(6+Math.random()*4)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),9000);
+}
+setInterval(heart,500);
+</script>
+
+</body>
+</html>

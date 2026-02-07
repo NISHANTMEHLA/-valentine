@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Kiss For Forever 💋</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+font-family:"Segoe UI", cursive;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+.container{
+background:rgba(255,255,255,0.12);
+padding:40px;
+border-radius:20px;
+backdrop-filter:blur(8px);
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+max-width:650px;
+animation:fade 1.5s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(0.85);}
+to{opacity:1;transform:scale(1);}
+}
+
+h1{
+font-size:30px;
+margin-bottom:25px;
+line-height:1.4;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-top:20px;
+}
+
+button{
+padding:14px 26px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+transition:.3s;
+}
+
+#yesBtn{
+background:#ff2e63;
+color:white;
+}
+
+#noBtn{
+background:#444;
+color:white;
+}
+
+#yesBtn:hover{
+transform:scale(1.1);
+}
+
+.hint{
+margin-top:15px;
+font-size:18px;
+opacity:0.85;
+min-height:24px;
+}
+
+.message{
+margin-top:25px;
+font-size:22px;
+display:none;
+animation:fade 1s ease;
+}
+
+/* floating hearts */
+.heart{
+position:absolute;
+font-size:16px;
+animation:float 6s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+I want to hold you tight,<br>
+kiss you hard,<br>
+and seal you forever 💋
+</h1>
+
+<div class="buttons">
+<button id="yesBtn">YES 💖</button>
+<button id="noBtn">NO 🙈</button>
+</div>
+
+<div class="hint" id="hintText"></div>
+
+<div class="message" id="kissMsg">
+That kiss just sealed our forever ✨💞
+</div>
+
+</div>
+
+<script>
+let noClicks = 0;
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const msg = document.getElementById("kissMsg");
+const hint = document.getElementById("hintText");
+
+/* floating hearts */
+function heart(){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💗";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(12+Math.random()*12)+"px";
+h.style.animationDuration=(4+Math.random()*4)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+}
+setInterval(heart,500);
+
+const hints = [
+"Hmm… someone pressed NO first 😉",
+"Your finger says NO… heart says YES 😌",
+"You’re making YES stronger 😏",
+"This YES is irresistible 💖",
+"Still resisting? Cute 😄",
+"My heart already knows ❤️",
+"You’re teasing now 😜",
+"YES is winning…",
+"Almost there 😏",
+"Only YES remains 💞"
+];
+
+noBtn.onclick = () => {
+
+if(noClicks < 10){
+
+let yesScale = 1 + (noClicks * 0.2);
+let noScale = 1 - (noClicks * 0.08);
+
+yesBtn.style.transform = `scale(${yesScale})`;
+noBtn.style.transform = `scale(${Math.max(noScale,0.2)})`;
+
+hint.textContent = hints[noClicks];
+
+noClicks++;
+
+if(noClicks === 10){
+noBtn.style.display = "none";
+}
+}
+};
+
+yesBtn.onclick = () => {
+
+msg.style.display = "block";
+hint.textContent = "See… your heart chose YES 💋";
+yesBtn.style.transform = "scale(1.3)";
+
+/* move to apology page after 3 seconds */
+setTimeout(()=>{
+window.location.href = "apology.html";
+},3000);
+
+};
+</script>
+
+</body>
+</html>
